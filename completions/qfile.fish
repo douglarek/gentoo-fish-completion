@@ -17,5 +17,7 @@ complete -c qfile -s d -l dir -d 'Also match directories for single component ar
 complete -c qfile -s o -l orphans -d 'List orphan files'
 complete -c qfile -s x -l exclude -d "Don't look in package (used with --orphans)" -x
 
-# Package name completion
-complete -c qfile -f -a '(__gentoo_packages_installed)'
+# Command name completion (executables in PATH)
+complete -c qfile -f -a '(__fish_complete_command)'
+# File path completion (only when argument contains '/')
+complete -c qfile -n 'string match -q "*/*" -- (commandline -ct)' -F
